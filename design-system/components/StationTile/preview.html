@@ -1,0 +1,23 @@
+<!-- @dsCard group="Minigames" height=200 subtitle="Done, current, waiting" -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Fredoka:wght@600&display=swap">
+<style>
+  body { margin: 0; padding: 20px; background: var(--panel); }
+  .row { display: flex; flex-wrap: wrap; gap: var(--space-6); }
+  .tile { position: relative; width: 104px; height: 118px; border: var(--stroke-w) solid var(--stroke); border-radius: var(--radius-md); background: var(--panel2); box-shadow: var(--drop);
+    display: grid; justify-items: center; align-content: center; gap: 6px; cursor: pointer; }
+  .tile .ico { width: 54px; height: 54px; border-radius: 50%; border: 3px solid var(--stroke); }
+  .tile .lbl { font: 18px/1 var(--font-display); color: var(--ink); }
+  .sauce .ico { background: var(--sauce); }
+  .cheese .ico { background: var(--cheese); }
+  .pep .ico { background: radial-gradient(circle at 30% 35%, var(--pepperoni) 22%, transparent 24%), radial-gradient(circle at 68% 62%, var(--pepperoni) 22%, transparent 24%), var(--crust); }
+  .current { outline: 4px solid var(--accent); outline-offset: 4px; animation: pulse 1s ease-in-out infinite; }
+  .done::after { content: "✓"; position: absolute; top: -12px; right: -12px; width: 30px; height: 30px; border-radius: 50%; border: 3px solid var(--stroke); background: var(--accent); color: #fff; font: 18px/26px var(--font-display); text-align: center; }
+  .wait { opacity: .55; }
+  @keyframes pulse { 50% { transform: scale(1.06); } }
+  @media (prefers-reduced-motion: reduce) { .current { animation: none; } }
+</style>
+<div class="row">
+  <div class="tile sauce done"><span class="ico"></span><span class="lbl">SAUCE</span></div>
+  <div class="tile cheese current"><span class="ico"></span><span class="lbl">CHEESE</span></div>
+  <div class="tile pep wait"><span class="ico"></span><span class="lbl">PEPPERONI</span></div>
+</div>

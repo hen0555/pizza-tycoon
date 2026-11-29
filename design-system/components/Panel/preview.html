@@ -1,0 +1,23 @@
+<!-- @dsCard group="Containers" height=300 subtitle="Title bar, red X, patterned body" -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Fredoka:wght@600&display=swap">
+<style>
+  body { margin: 0; padding: 20px; background: linear-gradient(var(--bg), var(--bg2)); }
+  .panel { max-width: 420px; border: var(--stroke-w) solid var(--stroke); border-radius: var(--radius-lg); box-shadow: var(--drop-lg); overflow: hidden; background: var(--panel);
+    background-image: radial-gradient(color-mix(in srgb, var(--header-green) 22%, transparent) 18%, transparent 20%); background-size: 28px 28px; }
+  .bar { display: flex; align-items: center; justify-content: space-between; padding: 8px 10px 8px 16px; border-bottom: var(--stroke-w) solid var(--stroke);
+    background: linear-gradient(#ffffff66, #ffffff00 55%), var(--header-green); }
+  .title { font: 30px/34px var(--font-display); color: #fff; -webkit-text-stroke: 2px var(--stroke); paint-order: stroke fill; }
+  .x { width: 40px; height: 40px; border-radius: 10px; border: 3px solid var(--stroke); background: var(--danger); color: #fff; font: 22px/1 var(--font-display); box-shadow: 0 3px 0 var(--stroke); }
+  .body { padding: var(--space-3); display: grid; gap: var(--space-2); }
+  .sec { font: 18px/22px var(--font-display); color: var(--ink); text-align: center; letter-spacing: 1px; }
+  .item { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; border: 3px solid var(--stroke); border-radius: var(--radius-md); background: var(--panel2); font: 600 16px/22px var(--font-body); color: var(--ink); }
+  .price { font: 18px/1 var(--font-display); padding: 6px 10px 4px; border-radius: var(--radius-sm); border: 3px solid var(--stroke); background: var(--accent2); color: var(--stroke); }
+</style>
+<div class="panel">
+  <div class="bar"><span class="title">SHOP</span><button class="x" aria-label="Close">X</button></div>
+  <div class="body">
+    <div class="sec">-- PASSES --</div>
+    <div class="item">2× Cash forever <span class="price">R$ 199</span></div>
+    <div class="item">Auto Collect <span class="price">R$ 99</span></div>
+  </div>
+</div>

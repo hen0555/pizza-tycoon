@@ -1,0 +1,26 @@
+<!-- @dsCard group="Actions" height=150 subtitle="Normal, secondary, pressed, locked" -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Fredoka:wght@600&display=swap">
+<style>
+  body { margin: 0; padding: 20px; background: var(--panel); }
+  .row { display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: flex-start; }
+  .btn {
+    font-family: var(--font-display); font-size: 22px; letter-spacing: .5px;
+    padding: 12px 22px 10px; border-radius: var(--radius-md);
+    border: var(--stroke-w) solid var(--stroke); box-shadow: var(--drop);
+    color: #fff; -webkit-text-stroke: 1.5px var(--stroke); paint-order: stroke fill;
+    cursor: pointer; transition: transform .08s;
+  }
+  .btn:hover { transform: scale(1.06); }
+  .btn:focus-visible { outline: 3px solid var(--accent2); outline-offset: 3px; }
+  .primary { background: var(--accent); }
+  .secondary { background: var(--accent2); color: var(--stroke); -webkit-text-stroke: 0; }
+  .pressed { background: var(--panel2); color: var(--ink); -webkit-text-stroke: 0; box-shadow: 0 1px 0 var(--stroke); transform: translateY(4px); }
+  .locked { background: var(--locked); color: #fff; cursor: not-allowed; }
+  .cap { display: block; font: 600 13px/18px var(--font-body); color: var(--ink-muted); margin-top: 8px; text-align: center; }
+</style>
+<div class="row">
+  <div><button class="btn primary">SERVE</button><span class="cap">Normal</span></div>
+  <div><button class="btn secondary">$1.2K</button><span class="cap">Secondary</span></div>
+  <div><button class="btn pressed">BAKE</button><span class="cap">Pressed</span></div>
+  <div><button class="btn locked" disabled>🔒 R$ 49</button><span class="cap">Locked</span></div>
+</div>

@@ -1,0 +1,95 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Rye&family=Caveat+Brush&family=Kalam:wght@700&display=block" rel="stylesheet">
+<style>
+  html, body { margin: 0; background: #000; }
+  #board {
+    position: relative; width: 1600px; height: 900px; overflow: hidden;
+    background:
+      radial-gradient(ellipse at 30% 25%, rgba(255,255,255,0.07), transparent 55%),
+      radial-gradient(ellipse at 75% 70%, rgba(255,255,255,0.05), transparent 50%),
+      radial-gradient(ellipse at 50% 50%, #3a3d3b 0%, #2a2c2b 60%, #1d1f1e 100%);
+    color: #f4f1ea; font-family: 'Kalam', cursive;
+  }
+  #noise { position: absolute; inset: 0; opacity: 0.35; mix-blend-mode: screen; }
+  .chalk { text-shadow: 0 0 2px rgba(255,255,255,0.55), 1px 1px 0 rgba(255,255,255,0.15); }
+  .frame { position: absolute; inset: 34px; border: 5px solid rgba(244,241,234,0.85); border-radius: 6px; }
+  .frame2 { position: absolute; inset: 50px; border: 2px dashed rgba(244,241,234,0.6); border-radius: 4px; }
+  .title { position: absolute; top: 70px; width: 100%; text-align: center; font-family: 'Rye', serif; }
+  .title .daily { font-size: 46px; letter-spacing: 6px; }
+  .title .menu { font-size: 128px; line-height: 1; letter-spacing: 6px; }
+  .title .today { font-family: 'Caveat Brush'; font-size: 64px; margin-top: -6px; }
+  .cols { position: absolute; left: 150px; right: 150px; top: 380px; height: 420px; display: flex; border: 3px solid rgba(244,241,234,0.85); }
+  .col { flex: 1; padding: 0 26px; border-right: 3px solid rgba(244,241,234,0.85); }
+  .col:last-child { border-right: none; }
+  .col h2 { font-family: 'Rye', serif; font-weight: normal; text-align: center; font-size: 42px; margin: 0 -26px 18px; padding: 12px 0; border-bottom: 3px solid rgba(244,241,234,0.85); letter-spacing: 3px; }
+  .item { display: flex; justify-content: space-between; font-size: 34px; margin: 8px 0; }
+  .item .price { color: #ffe08a; }
+  .dot { color: #ffb3a7; margin-right: 10px; }
+  svg.orn { position: absolute; }
+</style>
+</head>
+<body>
+<div id="board">
+  <svg id="noise" width="1600" height="900">
+    <filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.45 0"/></filter>
+    <rect width="100%" height="100%" filter="url(#n)"/>
+    <!-- old smudges of wiped chalk -->
+    <g fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="60" stroke-linecap="round">
+      <path d="M150 600 C 400 520, 700 680, 1000 560"/>
+      <path d="M900 250 C 1100 180, 1300 320, 1480 240"/>
+    </g>
+  </svg>
+  <div class="frame"></div><div class="frame2"></div>
+
+  <!-- corner leaves -->
+  <svg class="orn" width="1600" height="900" style="left:0;top:0" fill="none" stroke="#f4f1ea" stroke-width="4" stroke-linecap="round" opacity="0.9">
+    <g id="corner">
+      <path d="M60 60 q 40 10 70 50"/><path d="M70 80 q 25 -5 40 -30"/><path d="M85 100 q 30 0 45 -25"/>
+      <path d="M60 60 q 10 40 50 70"/><path d="M80 70 q -5 25 -30 40"/>
+    </g>
+    <use href="#corner" transform="translate(1600,0) scale(-1,1)"/>
+    <use href="#corner" transform="translate(0,900) scale(1,-1)"/>
+    <use href="#corner" transform="translate(1600,900) scale(-1,-1)"/>
+    <!-- swirls either side of MENU -->
+    <path d="M330 170 c 60 -60 140 -40 150 20 c 8 50 -60 70 -80 30 c -15 -30 30 -50 45 -20"/>
+    <path d="M300 250 c 80 30 160 20 220 -10"/>
+    <path d="M1270 170 c -60 -60 -140 -40 -150 20 c -8 50 60 70 80 30 c 15 -30 -30 -50 -45 -20"/>
+    <path d="M1300 250 c -80 30 -160 20 -220 -10"/>
+    <!-- laurel sprigs by "Today" -->
+    <g id="sprig"><path d="M420 330 h 170"/><path d="M450 330 q 10 -22 30 -26"/><path d="M490 330 q 10 -22 30 -26"/><path d="M530 330 q 10 -22 30 -26"/><path d="M450 330 q 10 22 30 26"/><path d="M490 330 q 10 22 30 26"/><path d="M530 330 q 10 22 30 26"/></g>
+    <use href="#sprig" transform="translate(1600,0) scale(-1,1)"/>
+  </svg>
+
+  <div class="title chalk">
+    <div class="daily">~ DAILY ~</div>
+    <div class="menu">MENU</div>
+    <div class="today">Today's Specials</div>
+  </div>
+
+  <div class="cols chalk">
+    <div class="col"><h2>PIZZA</h2>
+      <div class="item"><span><span class="dot">●</span>Margherita</span><span class="price">$8</span></div>
+      <div class="item"><span><span class="dot">●</span>Pepperoni</span><span class="price">$10</span></div>
+      <div class="item"><span><span class="dot">●</span>Mushroom</span><span class="price">$10</span></div>
+      <div class="item"><span><span class="dot">●</span>Hawaiian</span><span class="price">$11</span></div>
+      <div class="item"><span><span class="dot">●</span>BBQ Chicken</span><span class="price">$12</span></div>
+    </div>
+    <div class="col"><h2>SIDES</h2>
+      <div class="item"><span><span class="dot">●</span>Garlic Knots</span><span class="price">$4</span></div>
+      <div class="item"><span><span class="dot">●</span>Caesar Salad</span><span class="price">$6</span></div>
+      <div class="item"><span><span class="dot">●</span>Mozz Sticks</span><span class="price">$5</span></div>
+      <div class="item"><span><span class="dot">●</span>Calzone</span><span class="price">$9</span></div>
+    </div>
+    <div class="col"><h2>DRINKS</h2>
+      <div class="item"><span><span class="dot">●</span>Espresso</span><span class="price">$3</span></div>
+      <div class="item"><span><span class="dot">●</span>Iced Latte</span><span class="price">$4</span></div>
+      <div class="item"><span><span class="dot">●</span>Lemonade</span><span class="price">$3</span></div>
+      <div class="item"><span><span class="dot">●</span>Tiramisu</span><span class="price">$6</span></div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
