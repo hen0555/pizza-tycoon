@@ -4,6 +4,13 @@ Bugs, design challenges and process problems from building Pizza Tycoon, and how
 
 ## Debugging
 
+### Door opened opposite way and customers were in the way
+- **Problem:** Player opened the main door, door opened reverse way instead of hinge way, customers also during spawning caused issues
+- **Cause:** During code, code caused main door to swing open with handle opposite end, customers had collisions
+- **Fix:** Changed door handle to match the door swing and made customers transparent.
+- **Takeaway:** Don't have so many things in the way during a stationary game.
+
+
 ### The buy button vanished after a rebirth
 - **Problem:** After a player rebirthed, the next upgrade pad never appeared, so they couldn't buy anything.
 - **Cause:** The reset code still held a reference to a sign that had already been deleted. Using it threw an error, which stopped the next pad from spawning.
@@ -73,6 +80,10 @@ Bugs, design challenges and process problems from building Pizza Tycoon, and how
 ### Lighting looked flat and too bright
 - **Problem:** Glow and exposure washed out the scene.
 - **Fix:** Tuned bloom, exposure, shadows and color grading into a warmer look.
+
+### Complaints about gameplay being boring
+-**Problem** No minigames, no interactive things.
+-**Fix** Added Pie Dodge(Dodgeball minigame), interactive cooking and cleaning stations and barista bar inspired off of Good Coffee, Great Coffee.
 
 ## Tooling and process
 
