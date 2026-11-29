@@ -10,6 +10,8 @@ A multiplayer tycoon game on Roblox. Players build and run a pizzeria across fiv
 - **Automated a 3D asset and UI pipeline with Python and C#.** Python scripts drive Blender's API to build, render and export game models (furniture, pets, a coffee bar, store thumbnails) as FBX. A C# image tool and a token-based design system keep every interface panel consistent.
 - **Used player analytics to improve onboarding and reach more devices.** Onboarding funnels and economy events showed where new players dropped off. That led to faster first-session progression, a guided tutorial, touch and controller support, and performance settings for low-end phones.
 
+See **[Problems solved](docs/PROBLEMS-SOLVED.md)** for the bugs, design challenges and fixes behind these.
+
 ## Tech stack
 
 | Area | Tools |
